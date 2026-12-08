@@ -25,7 +25,8 @@ $db = new Conexion();
 $productoModel = new ProductoModel($db->getConexion());
 
 // Obtener objeto del producto a editar
-$producto = $productoModel->readProducto($id);
+$producto = $productoModel->readProducto((int)$id);
+$categorias = $productoModel->obtenerCategorias();
 
 // Carga de la vista 
 require_once __DIR__ . '/views/edit.view.php';

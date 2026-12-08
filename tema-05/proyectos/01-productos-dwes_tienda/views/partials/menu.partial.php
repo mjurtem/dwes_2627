@@ -18,7 +18,26 @@
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="new.php">Nuevo</a>
                     </li>
+                    <li class="nav-item">
+                        <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+                            Ordenar
+                        </button>
+                        <div class="menu">
+                            <a class="menu-item" href="order.php?criterio=1">Id</a>
+                            <a class="menu-item" href="order.php?criterio=2">Nombre</a>
+                            <a class="menu-item" href="order.php?criterio=3">Descripcion</a>
+                            <a class="menu-item" href="order.php?criterio=4">Categoria</a>
+                            <a class="menu-item" href="order.php?criterio=5">Stock</a>
+                            <a class="menu-item" href="order.php?criterio=6">Precio</a>
+                        </div>
+                    </li>
                 </ul>
+                <form class="hstack gap-2" role="search" action="filter.php" method="get">
+                    <input class="form-control" type="search" placeholder="Search" aria-label="Search" name="expresion"/>
+                    <button class="btn-outline theme-secondary" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </form>
             </div>
         </dialog>
     </div>

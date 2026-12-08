@@ -32,9 +32,9 @@ $producto = new Producto (
     null,
     $nombre,
     $descripcion,
-    $precio,
-    $stock,
-    $categoria_id
+    (float)$precio,
+    (int)$stock,
+    (int)$categoria_id
 );
 
 // Crear conexión
@@ -44,7 +44,8 @@ $db = new Conexion();
 $productoModel = new ProductoModel($db->getConexion());
 
 // Acutalizo el producto
-$producto = $productoModel->updateProducto($producto, $id);
+$producto = $productoModel->updateProducto($producto, (int)$id);
+$productos = $productoModel->obtenerProductos();
 
 // Carga de la vista 
 require_once __DIR__ . '/views/index.view.php';

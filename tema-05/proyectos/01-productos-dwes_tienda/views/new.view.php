@@ -24,7 +24,7 @@
                     <!-- descripción -->
                     <div class="mb-3">
                         <label for="descripcion" class="form-label">Descripción:</label>
-                        <input type="date" class="form-control" id="descripcion" name="nombre" required>
+                        <input type="text" class="form-control" id="descripcion" name="descripcion" required>
                     </div>
                     <!-- Categoria -->
                     <!-- Genera dinámicamente el select de categorías a partir del array $categorias -->
@@ -32,7 +32,7 @@
                         <label for="categoria" class="form-label">Categoría:</label>
                         <button class="form-control combobox-toggle" type="button"
                             data-bs-toggle="combobox"
-                            data-bs-name="categoria"
+                            data-bs-name="categoria_id"
                             data-bs-placeholder="Seleccione Categoría …">
                             <span class="combobox-value">Seleccione Categoría ...</span>
                             <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg">

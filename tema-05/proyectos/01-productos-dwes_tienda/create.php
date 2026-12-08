@@ -30,9 +30,9 @@ $producto = new Producto (
     null,
     $nombre,
     $descripcion,
-    $precio,
-    $stock,
-    $categoria_id
+    (float) $precio,
+    (int) $stock,
+    (int)$categoria_id
 );
 
 // Crear conexión
@@ -52,6 +52,7 @@ if ($productoModel->createProducto($producto)){
     $error = 'Error al añadir el nuevo producto';
 };
 
+$productos = $productoModel->obtenerProductos();
 
 // Carga de la vista 
 require_once __DIR__ . '/views/index.view.php';
