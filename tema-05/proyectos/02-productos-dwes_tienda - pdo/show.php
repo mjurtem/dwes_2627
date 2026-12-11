@@ -1,0 +1,32 @@
+<?php
+
+/*
+    Controlador: show.php
+    Descripción: Muestra un formulario con los detalles del producto seleccionado
+    Parámetros en URL (método GET):
+        - id - producto que quiero ver
+*/
+
+declare(strict_types=1);
+
+// Carga configuración de la BD, la clase Conexion y el modelo Producto
+require_once 'config/configDB.php';
+require_once 'class/Conexion.php';
+require_once 'class/Producto.php';
+require_once 'models/ProductoModel.php';
+
+// Obtengo el id del producto
+$id = $_GET['id'] ?? null; 
+
+// Crear conexión
+$db = new Conexion();
+
+// Cargar el modelo
+$productoModel = new ProductoModel($db->getConexion());
+
+// Obtener objeto del producto a mostrar
+$producto = $productoModel->readProducto((int)$id);
+$categorias = $productoModel->obtenerCategorias();
+
+// Carga de la vista 
+require_once __DIR__ . '/views/show.view.php';
