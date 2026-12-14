@@ -1,44 +1,61 @@
 <?php
 
 /*
-    Controlador: show.php
-    Descripción: Muestra un formulario con los detalles del producto seleccionado
-    Parámetros en URL (método GET):
-        - criterio - producto que quiero ver
+    Controlador: index.php
+    Descripción: Obtiene el listado completo de productos y carga la vista principal
 */
 
+// Activa el tipado estricto
 declare(strict_types=1);
 
-// Carga configuración de la BD, la clase Conexion y el modelo Producto
+// Incluye la configuración de la base de datos
 require_once 'config/configDB.php';
+// Incluye la clase de conexión a la base de datos
 require_once 'class/Conexion.php';
+// Incluye la entidad Producto
 require_once 'class/Producto.php';
+// Incluye el modelo de acceso a datos de productos
 require_once 'models/ProductoModel.php';
 
-// Obtengo y valido el criterio de ordenación
 $criterio = $_GET['criterio'] ?? null;
 
-// Crear conexión
-$db = new Conexion();
+try {
+    // Instancia la clase Conexion y abre la conexión con MySQL
+    $db = new Conexion();
 
-// Cargar el modelo
-$productoModel = new ProductoModel($db->getConexion());
+    // Instancia el modelo inyectándole el objeto PDO de la conexión
+    $productoModel = new ProductoModel($db->getConexion());
 
-// Obtener los productos ordenados según el criterio seleccionado
-$columnas = [
-    1 => 'id',
-    2 => 'nombre',
-    3 => 'descripcion',
-    4 => 'categoria',
-    5 => 'stock',
-    6 => 'precio',
-];
-if ($productoModel->orderProducto((int)$criterio)){
-    $notify = "Tabla ordenada segun $columnas[$criterio]";
-    $productos = $productoModel->orderProducto((int)$criterio);
-} else {
-    $error = 'Error al ordenar la tabla';
-};
+    $columnas = [
+        1 => 'id',
+        2 => 'nombre',
+        3 => 'descripcion',
+        4 => 'categoria',
+        5 => 'etiqueta',
+        6 => 'stock',
+        7 => 'precio'
+    ];
 
-// Carga de la vista 
-require_once __DIR__ . '/views/index.view.php';
+    if ($productoModel->orderProductos((int)$criterio))
+    {
+        $notify = "Tabla ordenada segun $columnas[$criterio]";
+        $productos = $productoModel->orderProductos((int)$criterio);
+    }   
+    else 
+    {
+        $error = 'Error al ordenar la tabla';
+    };
+
+    // Carga la vista principal que muestra la tabla de productos
+    require_once __DIR__ . '/views/index.view.php';
+
+} catch (Exception $e) {
+    // Si ocurre un error en la conexión o en el modelo, desvía a la vista de error
+    require_once __DIR__ . '/views/error.view.php';
+
+} finally {
+    // Cierra la conexión solo si llegó a establecerse correctamente
+    if (isset($db)) {
+        $db = null;
+    }
+}

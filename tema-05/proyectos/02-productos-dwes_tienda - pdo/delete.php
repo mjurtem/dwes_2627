@@ -2,36 +2,54 @@
 
 /*
     Controlador: delete.php
-    Descripción: Elimina el producto seleccionado
-    Parámetros en URL (método GET):
-        - id - producto que quiero eliminar
+    Descripción: Elimina el producto y carga la vista principal
 */
 
+// Activa el tipado estricto
 declare(strict_types=1);
 
-// Carga configuración de la BD, la clase Conexion y el modelo Producto
+// Incluye la configuración de la base de datos
 require_once 'config/configDB.php';
+// Incluye la clase de conexión a la base de datos
 require_once 'class/Conexion.php';
+// Incluye la entidad Producto
 require_once 'class/Producto.php';
+// Incluye el modelo de acceso a datos de productos
 require_once 'models/ProductoModel.php';
 
-// Obtengo el id del producto
-$id = $_GET['id'] ?? null; 
+$id = $_GET['id'] ?? null;
 
-// Crear conexión
-$db = new Conexion();
+try 
+{
+    // Instancia la clase Conexion y abre la conexión con MySQL
+    $db = new Conexion();
 
-// Cargar el modelo
-$productoModel = new ProductoModel($db->getConexion());
+    // Instancia el modelo inyectándole el objeto PDO de la conexión
+    $productoModel = new ProductoModel($db->getConexion());
 
-// Eliminar el producto
-if ($productoModel->deleteProducto((int)$id)){
-    $notify = 'Producto eliminado correctamente';
-} else {
-    $error = 'Error al eliminar el producto';
-};
+    
+    if ($productoModel->deleteProducto((int)$id)) 
+    {
+        $notify = 'Producto eliminado correctamente';
+    } 
+    else 
+    {
+        $error = 'Error al eliminar el producto';
+    };
 
-$productos = $productoModel->obtenerProductos();
+    // Obtiene de nuevo la lista actualizada de productos para mostrarla en la tabla
+    $productos = $productoModel->obtenerProductos();
 
-// Carga de la vista 
-require_once __DIR__ . '/views/index.view.php';
+    // Carga la vista principal que muestra la tabla de productos
+    require_once __DIR__ . '/views/index.view.php';
+
+} catch (Exception $e) {
+    // Si ocurre un error en la conexión o en el modelo, desvía a la vista de error
+    require_once __DIR__ . '/views/error.view.php';
+
+} finally {
+    // Cierra la conexión solo si llegó a establecerse correctamente
+    if (isset($db)) {
+        $db = null;
+    }
+}

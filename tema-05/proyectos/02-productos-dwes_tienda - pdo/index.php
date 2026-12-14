@@ -2,33 +2,40 @@
 
 /*
     Controlador: index.php
-    Descripción: Muestra todos los productos
-    
+    Descripción: Obtiene el listado completo de productos y carga la vista principal
 */
 
+// Activa el tipado estricto
 declare(strict_types=1);
 
-// Carga configuración de la BD, la clase Conexion y el modelo Producto
+// Incluye la configuración de la base de datos
 require_once 'config/configDB.php';
+// Incluye la clase de conexión a la base de datos
 require_once 'class/Conexion.php';
+// Incluye la entidad Producto
 require_once 'class/Producto.php';
+// Incluye el modelo de acceso a datos de productos
 require_once 'models/ProductoModel.php';
+try {
+    // Instancia la clase Conexion y abre la conexión con MySQL
+    $db = new Conexion();
 
-// Crear conexión
-$db = new Conexion();
+    // Instancia el modelo inyectándole el objeto PDO de la conexión
+    $productoModel = new ProductoModel($db->getConexion());
 
-// Cargar el modelo
+    // Obtiene el PDOStatement con todos los productos y su categoría
+    $productos = $productoModel->obtenerProductos();
 
-// Crear un objeto de la clase Producto
-// Se le pasa la conexión.
-$productoModel = new ProductoModel($db->getConexion());
+    // Carga la vista principal que muestra la tabla de productos
+    require_once __DIR__ . '/views/index.view.php';
 
-// Ejecutamos el método obtenerProductos() de la clase Producto
-// Devuelve un mysqli_result
-$productos = $productoModel->obtenerProductos();
+} catch (Exception $e) {
+    // Si ocurre un error en la conexión o en el modelo, desvía a la vista de error
+    require_once __DIR__ . '/views/error.view.php';
 
-// Carga de la vista 
-require_once __DIR__ . '/views/index.view.php';
-
-// Cerrar la conexión aunque no es necesario ya que se cerrará automáticamente al finalizar el script
-$db->cerrarConexion();
+} finally {
+    // Cierra la conexión solo si llegó a establecerse correctamente
+    if (isset($db)) {
+        $db = null;
+    }
+}

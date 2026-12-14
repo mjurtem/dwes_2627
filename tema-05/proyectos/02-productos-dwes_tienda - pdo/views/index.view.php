@@ -2,23 +2,27 @@
 <html lang="es">
 
 <head>
+    <!-- Incluye metadatos y hojas de estilo de Bootstrap -->
     <?php require_once __DIR__ . '/layouts/head.layout.php'; ?>
     <title>Tabla de Productos - clase conexion y clase producto</title>
 </head>
 
 <body>
     <div class="container mt-3">
-        <!-- cabecera del documento -->
+
+        <!-- Incluye la cabecera de la aplicación -->
         <?php require_once __DIR__ . '/partials/header.partial.php'; ?>
 
-        <!-- mensajes de error, sólo si existe mensaje error -->
+        <!-- Muestra la alerta de error si la variable $error está definida -->
         <?php require_once __DIR__ . '/partials/error.partial.php'; ?>
 
-        <!-- mensajes de notificación, sólo si existe -->
-        <?php require_once __DIR__ . '/partials/notify.partial.php'; ?>
+        
 
-        <!-- menu -->
+        <!-- Incluye el menú de navegación principal -->
         <?php require_once __DIR__ . '/partials/menu.partial.php'; ?>
+
+        <!-- Muestra la alerta de notificación si la variable $notify está definida -->
+        <?php require_once __DIR__ . '/partials/notify.partial.php'; ?>
 
         <main>
             <div class="content">
@@ -31,46 +35,50 @@
                             <th scope="col">Nombre</th>
                             <th scope="col">Descripción</th>
                             <th scope="col">Categoria</th>
+                            <th scope="col">Etiquetas</th>
                             <th scope="col" class="text-end">Stock</th>
                             <th scope="col" class="text-end">Precio</th>
                             <th scope="col">Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- $productos es un objeto de la clase mysqli_result -->
-                        <!-- Extraigo fila a fila mediante un objeto de la clase producto con el método fetch_object() de la clase mysqli_result -->
-                        <?php while ($producto = $productos->fetch_object()): ?>
-                            <tr>
+                        <!-- Recorre el conjunto de resultados ($productos) extrayendo cada fila como objeto stdClass -->
+                        <?php foreach ($productos as $producto): ?>
+                            <tr class="align-middle">
                                 <th scope="row" class="text-end"><?= $producto->id ?></th>
                                 <td><?= $producto->nombre ?></td>
                                 <td><?= $producto->descripcion ?></td>
                                 <td><?= $producto->categoria ?></td>
+                                <td><?= htmlspecialchars((string) ($producto->etiquetas ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
                                 <td class="text-end"><?= $producto->stock ?></td>
                                 <td class="text-end"><?= number_format($producto->precio, 2, ',', '.') ?> €</td>
                                 <td>
-                                    <!-- grupo botones -->
+                                    <!-- Botones de acción para cada registro -->
                                     <div class="btn-group" role="group" aria-label="Acciones Producto">
-                                    <!-- editar -->
-                                    <a href="edit.php?id=<?= $producto->id ?>" class="btn-outline theme-primary" title="Editar"><i class="bi bi-pencil-square"></i></a>
-                                    <!-- eliminar -->
-                                    <a href="delete.php?id=<?= $producto->id ?>" class="btn-outline theme-danger" onclick="return confirm('¿Confirmar eliminación del producto?')" title="Eliminar"><i class="bi bi-trash"></i></a>
-                                    <!-- ver -->
-                                    <a href="show.php?id=<?= $producto->id ?>" class="btn-outline theme-warning" title="Mostrar"><i class="bi bi-eye"></i></a>
+                                    <!-- Enlace al formulario de edición pasando el id por GET -->
+                                    <a href="edit.php?id=<?= $producto->id ?>" class="btn-solid theme-primary" title="Editar"><i class="bi bi-pencil-square"></i></a>
+                                    <!-- Enlace para eliminar el producto pasando el id por GET -->
+                                    <a href="delete.php?id=<?= $producto->id ?>" class="btn-solid theme-danger" title="Eliminar" onclick="return confirm('¿Confirmar eliminación del producto?')"><i class="bi bi-trash"></i></a>
+                                    <!-- Enlace para consultar el detalle del producto pasando el id por GET -->
+                                    <a href="show.php?id=<?= $producto->id ?>" class="btn-solid theme-warning" title="Mostrar"><i class="bi bi-eye"></i></a>
                                     </div>
                                 </td>
                             </tr>
-                        <?php endwhile; ?>
+                        <?php endforeach; ?>
                     </tbody>
                     <tfoot>
                         <tr>
                             <td>Total</td>
-                            <td colspan="9"><?= $productos->num_rows ?></td>
+                            <!-- Muestra el número total de registros obtenidos en la consulta -->
+                            <td colspan="9"><?= $productos->rowCount() ?></td>
                         </tr>
                     </tfoot>
                 </table>
+                <br>
             </div>
         </main>
 
+        <!-- Incluye el pie de página y el script JS de Bootstrap -->
         <?php require_once __DIR__ . '/partials/footer.partial.php'; ?>
         <?php require_once __DIR__ . '/layouts/js_bootstrap.php'; ?>
 

@@ -25,18 +25,18 @@
                         <div class="menu">
                             <a class="menu-item" href="order.php?criterio=1">Id</a>
                             <a class="menu-item" href="order.php?criterio=2">Nombre</a>
-                            <a class="menu-item" href="order.php?criterio=3">Descripcion</a>
-                            <a class="menu-item" href="order.php?criterio=4">Categoria</a>
-                            <a class="menu-item" href="order.php?criterio=5">Stock</a>
-                            <a class="menu-item" href="order.php?criterio=6">Precio</a>
+                            <a class="menu-item" href="order.php?criterio=3">Descripción</a>
+                            <a class="menu-item" href="order.php?criterio=4">Categoría</a>
+                            <a class="menu-item" href="order.php?criterio=5">Etiqueta</a>
+                            <a class="menu-item" href="order.php?criterio=6">Stock</a>
+                            <a class="menu-item" href="order.php?criterio=7">Precio</a>
                         </div>
                     </li>
                 </ul>
+                <!-- Formulario de búsqueda que envía la expresión por GET a filter.php -->
                 <form class="hstack gap-2" role="search" action="filter.php" method="get">
-                    <input class="form-control" type="search" placeholder="Search" aria-label="Search" name="expresion"/>
-                    <button class="btn-outline theme-secondary" type="submit">
-                        <i class="bi bi-search"></i>
-                    </button>
+                    <input class="form-control" type="search" placeholder="Buscar" aria-label="Buscar" name="expresion">
+                    <button class="btn-solid theme-secondary" type="submit">Buscar</button>
                 </form>
             </div>
         </dialog>

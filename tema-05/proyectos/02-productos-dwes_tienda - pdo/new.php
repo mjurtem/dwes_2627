@@ -2,33 +2,47 @@
 
 /*
     Controlador: new.php
-    Descripción: Muestra formulario en blanco para añadir nuevo producto
+    Descripción: Obtiene las categorías disponibles y muestra el formulario para crear un producto
 */
 
+// Activa el tipado estricto
 declare(strict_types=1);
 
-// Carga configuración de la BD, la clase Conexion y el modelo Producto
+// Incluye la configuración de la base de datos
 require_once 'config/configDB.php';
+// Incluye la clase de conexión a la base de datos
 require_once 'class/Conexion.php';
+// Incluye la entidad Producto
 require_once 'class/Producto.php';
+// Incluye el modelo de acceso a datos de productos
 require_once 'models/ProductoModel.php';
 
-// Crear conexión
-$db = new Conexion();
+try {
+    // Instancia la clase Conexion y abre la conexión con MySQL
+    $db = new Conexion();
 
-// Cargar el modelo
+    // Instancia el modelo inyectándole el objeto PDO de la conexión
+    $productoModel = new ProductoModel($db->getConexion());
 
-// Crear un objeto de la clase Producto
-// Se le pasa la conexión.
-$productoModel = new ProductoModel($db->getConexion());
+    // Obtiene el array asociativo de categorías para generar el desplegable del formulario
+    $categorias = $productoModel->obtenerCategorias();
 
-// Necesito acceder al fichero de categorías 
-// Generar lista desplegable dinámica a partir de dicho array
-$categorias = $productoModel->obtenerCategorias();
+    // Obtiene el array asociativo de etiquetas para generar el listado de checkboxes del formulario
+    $etiquetas = $productoModel->obtenerEtiquetas();
 
-// Creo un objeto de la clase Producto inicializado a null
-$producto = new Producto();
+    // Instancia un objeto Producto vacío (con sus propiedades a null)
+    $producto = new Producto();
 
+    // Carga la vista con el formulario de alta de producto
+    require_once __DIR__ . '/views/new.view.php';
 
-// Carga de la vista 
-require_once __DIR__ . '/views/new.view.php';
+} catch (Exception $e) {
+    // Si ocurre un error en la conexión o en el modelo, desvía a la vista de error
+    require_once __DIR__ . '/views/error.view.php';
+
+} finally {
+    // Cierra la conexión solo si llegó a establecerse correctamente
+    if (isset($db)) {
+        $db = null;
+    }
+}

@@ -3,7 +3,7 @@
 
 <head>
     <?php require_once __DIR__ . '/layouts/head.layout.php'; ?>
-    <title>Proyecto 5.1 - Productos - clase mysqli</title>
+    <title>Tabla de Productos - clase conexion y clase producto</title>
 </head>
 
 <body>
@@ -40,13 +40,25 @@
                             </svg>
                         </button>
                         <div class="menu">
-                            <?php foreach ($categorias as $categoria) : ?>
-                                <button class="menu-item <?= ($producto->categoria_id == $categoria['id']) ? 'selected' : null ?>" 
-                                type="button" data-bs-value="<?= $categoria['id'] ?>">
-                                <?= $categoria['categoria'] ?>
+                            <?php foreach ($categorias as $categoriaId => $categoriaNombre) : ?>
+                                <button class="menu-item <?= ($producto->categoria_id == $categoriaId) ? 'selected' : null ?>"
+                                type="button" data-bs-value="<?= $categoriaId ?>">
+                                <?= $categoriaNombre ?>
                             </button>
                             <?php endforeach; ?>
                         </div>
+                    </div>
+                    <!--etiquetas-->
+                    <div class="mb-3">
+                        <label for="etiquetas" class="form-label">Etiquetas:</label>
+                        <?php foreach ($etiquetas as $indice => $etiqueta) : ?>
+                            <div class="form-check">
+                                <div class="form-field">
+                                    <input type="checkbox" id="checkaccent" class="check theme-secondary" name="etiquetas[]" value="<?= $indice ?>" <?= in_array($indice, $etiquetasProducto)? 'checked': null ?> />
+                                    <label for="checkaccent"><?= $etiqueta ?></label>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
                     </div>
                     <!-- stock -->
                     <div class="mb-3">

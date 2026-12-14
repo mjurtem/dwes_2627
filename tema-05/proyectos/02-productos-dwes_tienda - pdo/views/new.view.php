@@ -2,32 +2,44 @@
 <html lang="es">
 
 <head>
+    <!-- Incluye metadatos y hojas de estilo de Bootstrap -->
     <?php require_once __DIR__ . '/layouts/head.layout.php'; ?>
-    <title>Proyecto 5.1 - Productos - clase mysqli</title>
+    <title>Proyecto 5.2 - Productos - clase PDO</title>
 </head>
 
 <body>
     <div class="container mt-3">
 
+        <!-- Incluye la cabecera de la aplicación -->
         <?php require_once __DIR__ . '/partials/header.partial.php'; ?>
 
         <main>
             <div class="content">
                 <legend>Formulario Nuevo Producto</legend>
 
+                <!-- Formulario que envía los datos del nuevo producto por POST a create.php -->
                 <form action="create.php" method="post">
-                    <!-- nombre -->
+                    <!-- Campo: Nombre del producto -->
                     <div class="mb-3">
                         <label for="nombre" class="form-label">Nombre:</label>
                         <input type="text" class="form-control" id="nombre" name="nombre" required>
                     </div>
-                    <!-- descripción -->
+                    <!-- Campo: Descripción del producto -->
                     <div class="mb-3">
                         <label for="descripcion" class="form-label">Descripción:</label>
                         <input type="text" class="form-control" id="descripcion" name="descripcion" required>
                     </div>
-                    <!-- Categoria -->
-                    <!-- Genera dinámicamente el select de categorías a partir del array $categorias -->
+                    <!-- Campo: Unidades en stock (entero >= 0) -->
+                    <div class="mb-3">
+                        <label for="stock" class="form-label">Stock:</label>
+                        <input type="number" min="0" step="1" class="form-control" id="stock" name="stock" required>
+                    </div>     
+                    <!-- Campo: Precio con dos decimales (>= 0) -->
+                    <div class="mb-3">
+                        <label for="precio" class="form-label">Precio:</label>
+                        <input type="number" min="0" step="0.01" class="form-control" id="precio" name="precio" required>
+                    </div>
+                    <!-- Selector desplegable dinámico de categorías a partir del array $categorias -->
                     <div class="mb-3">
                         <label for="categoria" class="form-label">Categoría:</label>
                         <button class="form-control combobox-toggle" type="button"
@@ -40,22 +52,28 @@
                             </svg>
                         </button>
                         <div class="menu">
-                            <?php foreach ($categorias as $categoria) : ?>
-                                <button class="menu-item" type="button" data-bs-value="<?= $categoria['id'] ?>"><?= $categoria['categoria'] ?></button>
+                            <!-- Genera un elemento de menú por cada categoría disponible -->
+                            <?php foreach ($categorias as $id => $categoria) : ?>
+                                <button class="menu-item" type="button" data-bs-value="<?= $id ?>"><?= $categoria ?></button>
                             <?php endforeach; ?>
                         </div>
                     </div>
-                    <!-- stock -->
+                    <!-- Listado de checkboxes dinámico de etiquetas a partir del array $etiquetas -->
                     <div class="mb-3">
-                        <label for="stock" class="form-label">Stock:</label>
-                        <input type="number" min="0" step="1" class="form-control" id="stock" name="stock" required>
-                    </div>     
-                    <!-- precio -->
-                    <div class="mb-3">
-                        <label for="precio" class="form-label">Precio:</label>
-                        <input type="number" min="0" step="0.01" class="form-control" id="precio" name="precio" required>
+                        <label class="form-label">Etiquetas:</label>
+                        <div class="checkbox-group">
+                            <!-- Genera un checkbox por cada etiqueta disponible -->
+                            <?php foreach ($etiquetas as $id => $etiqueta) : ?>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="etiquetas[]" value="<?= $id ?>" id="etiqueta_<?= $id ?>">
+                                    <label class="form-check-label" for="etiqueta_<?= $id ?>"><?= $etiqueta ?></label>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
                     </div>
+                    
                     <br>
+                    <!-- Botones de acción del formulario -->
                     <div class="btn-group" role="group">
                         <a class="btn-solid theme-danger" href="index.php" role="button">Cancelar</a>
                         <button type="reset" class="btn-solid theme-warning">Borrar</button>
@@ -65,6 +83,7 @@
             </div>
         </main>
 
+        <!-- Incluye el pie de página y el script JS de Bootstrap -->
         <?php require_once __DIR__ . '/partials/footer.partial.php'; ?>
         <?php require_once __DIR__ . '/layouts/js_bootstrap.php'; ?>
     </div>
